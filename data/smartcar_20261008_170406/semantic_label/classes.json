@@ -1,0 +1,12 @@
+{
+  "format": "uint32_le",
+  "classes": {
+    "0": "unlabeled",
+    "1": "Shelf",
+    "2": "Clutter",
+    "3": "PalletJack",
+    "4": "Bucket",
+    "5": "TrashCan",
+    "6": "Wall"
+  }
+}

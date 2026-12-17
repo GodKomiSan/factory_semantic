@@ -1,0 +1,27 @@
+# ROS recordings and local build outputs
+*.bag
+*.db3
+*.mcap
+*.bag.active
+build/
+install/
+log/
+
+# Python, editors and operating-system files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary and local credentials
+*.tmp
+*.swp
+.env
+.env.*
+!.env.example
+
+# Dataset files (.pcd, .jpg, .json, .label) are intentionally tracked.
