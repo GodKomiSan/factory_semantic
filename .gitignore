@@ -6,6 +6,11 @@
 build/
 install/
 log/
+temp/
+temp*/
+image_temp/
+data.bk/
+tools/pypcd/
 
 # Python, editors and operating-system files
 __pycache__/
@@ -20,6 +25,8 @@ Thumbs.db
 # Temporary and local credentials
 *.tmp
 *.swp
+*.h5
+!algos/models/deep_annotation_inference.h5
 .env
 .env.*
 !.env.example

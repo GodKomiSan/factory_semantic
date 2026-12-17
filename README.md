@@ -1,6 +1,21 @@
 # Factory semantic dataset
 
-本仓库包含 Gazebo 无顶仓库场景中 smartcar 采集的点云、同步相机图像及 SUSTechPOINTS 标注数据。
+本仓库包含 SUSTechPOINTS 三维点云标注软件，以及 Gazebo 无顶仓库场景中 smartcar 采集的点云、同步相机图像和标注数据。软件包含仓库物体类别、Wall 类别以及相机点云投影的本地修改。
+
+## 启动标注软件
+
+在仓库根目录安装 Python 依赖并启动：
+
+```bash
+python3 -m pip install -r requirement.txt
+python3 main.py
+```
+
+浏览器打开 `http://localhost:8082`，选择 `smartcar_20261008_170406` 场景。程序默认从本仓库的 `data/` 读取数据，标注保存到相应场景的 `label/`。预训练模型 `algos/models/deep_annotation_inference.h5` 已包含在仓库中。
+
+如果使用原电脑上已配置的 Conda 环境，可先执行 `conda activate sus` 再运行 `python main.py`。该环境已用于启动及点云、图片读取检查。
+
+逐点标签的独立可视化还需要安装 `open3d`；详细说明见 [smartcar_semantic/README.md](smartcar_semantic/README.md)。
 
 ## 数据内容
 
@@ -23,4 +38,8 @@
 
 ## 范围
 
-仓库保留每帧点云、已配对图像、标注及转换工具。ROS bag 原始录制文件及本地缓存未纳入。点云导出为实际文件，克隆后不依赖原电脑上的符号链接。使用 SUSTechPOINTS 标注工具需要另行安装该软件。
+仓库保留标注软件、每帧点云、已配对图像、标注及转换工具。ROS bag 原始录制文件及本地缓存未纳入。点云导出为实际文件，克隆后不依赖原电脑上的符号链接。
+
+## 上游项目与许可证
+
+标注软件基于 [SUSTechPOINTS](https://github.com/naurril/SUSTechPOINTS)，本地副本基于提交 `50fa18871a6d46507ff9057175669235885f79f9` 并包含上述定制。原项目说明见 [README_SUSTechPOINTS.md](README_SUSTechPOINTS.md)，原许可证见 [LICENSE](LICENSE)（GPL-3.0）。本仓库不自动声明数据集具有独立的许可授权。
